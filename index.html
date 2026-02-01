@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Belema, my ❤️ question for you...</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecf1 0%, #ffd1dc 50%, #ff9db8 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Floating hearts background */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.2rem;
+      color: rgba(255, 77, 109, 0.7);
+      animation: float linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+      100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 3rem 2.5rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+      z-index: 10;
+      border: 2px solid #fff;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      color: #ff4d6d;
+      font-size: 3.1rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.1;
+    }
+
+    .emoji-big {
+      font-size: 2.8rem;
+      display: block;
+      margin: 0.6rem 0;
+    }
+
+    .buttons {
+      margin: 2.5rem 0 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 80px;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.2rem;
+      font-size: 1.15rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff4d6d, #ff758c);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #yes::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: translateX(-100%);
+      transition: 0.7s;
+    }
+
+    #yes:hover::after {
+      transform: translateX(100%);
+    }
+
+    #yes:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 12px 30px rgba(255, 77, 109, 0.4);
+    }
+
+    #no {
+      background: #f0f0f0;
+      color: #555;
+    }
+
+    #no:hover {
+      background: #ffebee;
+      color: #ff4d6d;
+      transform: scale(1.05);
+    }
+
+    .countdown, .hint {
+      font-size: 0.95rem;
+      color: #777;
+      margin-top: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .hint {
+      font-style: italic;
+      color: #ff6b81;
+    }
+
+    /* Success screen */
+    .success {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+    }
+
+    .success.show {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 100;
+    }
+
+    .success h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .success .emoji {
+      font-size: 5rem;
+      margin: 1rem 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-20px); }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2.6rem; }
+      .success h1 { font-size: 3.8rem; }
+      button { padding: 0.9rem 1.8rem; font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card" id="card">
+    <h1 id="question">Belema...<span class="emoji-big">🥹💕</span> Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes please! 💖</button>
+      <button id="no">No... 😔</button>
+    </div>
+
+    <div class="hint" id="hint">I promise I'll treat you like my queen every single day 🌸</div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="success" id="success">
+    <h1>Yayyyy Belema said YES!!! 🥹💖💃</h1>
+    <div class="emoji">🥰🎉❤️</div>
+    <p style="font-size:1.4rem; max-width:420px; line-height:1.5;">
+      You just made me the happiest guy in the whole world.<br>
+      I love you so much, my forever val 💕 Can't wait to make more memories with you!
+    </p>
+  </div>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = ['❤️','💗','💖','💕','🩷'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+      heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      document.getElementById('hearts').appendChild(heart);
+
+      setTimeout(() => heart.remove(), 15000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Game logic
+    const noPhrases = [
+      "Ehn? Are you sure, baby? 🥺💔",
+      "My heart just skipped... don't do this 😭",
+      "Pretty please Belema... 🥹",
+      "You're breaking small boy's heart ooo 😩💔",
+      "Okay you're just teasing me now abi? 😭",
+      "Last chance... yes? 🥺❤️",
+      "...I go cry ooo 😭😭"
+    ];
+
+    let noCount = 0;
+    const noBtn   = document.getElementById('no');
+    const yesBtn  = document.getElementById('yes');
+    const question = document.getElementById('question');
+    const hint     = document.getElementById('hint');
+    const card     = document.getElementById('card');
+    const success  = document.getElementById('success');
+
+    noBtn.addEventListener('click', () => {
+      if (noCount < noPhrases.length) {
+        question.textContent = noPhrases[noCount];
+        noCount++;
+
+        // Grow Yes button
+        const scale = 1 + noCount * 0.18;
+        yesBtn.style.transform = `scale(${scale})`;
+
+        // Move No button randomly (but stay visible)
+        const maxX = window.innerWidth  * 0.5;
+        const maxY = window.innerHeight * 0.4;
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = Math.random() * maxX + 'px';
+        noBtn.style.top  = Math.random() * maxY + 'px';
+
+        // Update hint
+        if (noCount >= 4) {
+          hint.textContent = "The 'Yes' button is growing... just saying 😏💕";
+        }
+      } else {
+        noBtn.textContent = "Okay fine 😭 but... look at Yes again?";
+        noBtn.style.left = '50%';
+        noBtn.style.transform = 'translateX(-50%)';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.9)';
+      setTimeout(() => {
+        card.style.display = 'none';
+        success.classList.add('show');
+      }, 600);
+    });
+  </script>
+</body>
+</html>
